@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+node_modules/
+omp-chat/*.vsix
+.probe-profile/
+.omp-harness*.log
+.DS_Store

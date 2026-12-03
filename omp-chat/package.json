@@ -1,0 +1,159 @@
+{
+  "name": "chat",
+  "displayName": "omp",
+  "description": "Run the omp agent harness inside VS Code's native chat UI over the Agent Client Protocol.",
+  "icon": "media/pi.png",
+  "version": "0.1.0",
+  "publisher": "omp",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.147.0"
+  },
+  "categories": [
+    "AI",
+    "Chat"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onChatSession:omp",
+    "onLanguageModelChatProvider:omp",
+    "onStartupFinished",
+    "onView:omp.settings"
+  ],
+  "enabledApiProposals": [
+    "chatSessionsProvider",
+    "chatProvider",
+    "chatParticipantAdditions"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "omp-chat.openInTerminal",
+        "title": "Open in Terminal",
+        "category": "omp",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "omp-chat.refreshSessions",
+        "title": "Refresh Session List",
+        "category": "omp",
+        "icon": "$(refresh)"
+      }
+    ],
+    "menus": {
+      "chatSessions/item/context": [
+        {
+          "command": "omp-chat.openInTerminal",
+          "when": "chatSessionType == omp",
+          "group": "1_edit@1"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "omp",
+          "title": "omp",
+          "icon": "media/pi.svg"
+        }
+      ]
+    },
+    "views": {
+      "omp": [
+        {
+          "id": "omp.settings",
+          "name": "Settings",
+          "type": "webview",
+          "contextualTitle": "omp"
+        }
+      ]
+    },
+    "languageModelChatProviders": [
+      {
+        "vendor": "omp",
+        "displayName": "omp"
+      }
+    ],
+    "chatSessions": [
+      {
+        "type": "omp",
+        "name": "omp",
+        "displayName": "omp",
+        "description": "omp agent harness (ACP over stdio)",
+        "icon": {
+          "light": "media/pi-light.svg",
+          "dark": "media/pi-dark.svg"
+        },
+        "canDelegate": false,
+        "requiresCopilotSignIn": false,
+        "requiresCustomModels": true,
+        "supportsAutoModel": false,
+        "inputPlaceholder": "Ask omp…",
+        "capabilities": {
+          "supportsFileAttachments": true,
+          "supportsImageAttachments": true
+        }
+      }
+    ],
+    "configuration": {
+      "title": "omp",
+      "properties": {
+        "omp-chat.path": {
+          "type": "string",
+          "default": "omp",
+          "description": "Path to the omp executable."
+        },
+        "omp-chat.args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "acp"
+          ],
+          "description": "Arguments passed to omp. Defaults to the ACP server mode."
+        },
+        "omp-chat.preset": {
+          "type": "string",
+          "default": "",
+          "description": "omp model preset to use for new sessions. Empty uses omp defaults."
+        },
+        "omp-chat.profile": {
+          "type": "string",
+          "default": "",
+          "description": "omp profile to use (--profile / OMP_PROFILE). Empty uses the default profile."
+        },
+        "omp-chat.sessionDir": {
+          "type": "string",
+          "default": "",
+          "description": "Directory holding omp session files, used only to name sessions that omp left untitled. Empty uses ~/.omp/agent/sessions (or ~/.omp/<profile>/agent/sessions)."
+        },
+        "omp-chat.maxInputTokens": {
+          "type": "number",
+          "default": 128000,
+          "description": "Input token limit reported to VS Code for the omp models. Used for context-window warnings only; omp decides the real limit."
+        },
+        "omp-chat.maxOutputTokens": {
+          "type": "number",
+          "default": 16000,
+          "description": "Output token limit reported to VS Code for the omp models. Used for context-window warnings only; omp decides the real limit."
+        },
+        "omp-chat.showThoughts": {
+          "type": "boolean",
+          "default": false,
+          "description": "Render the agent's reasoning chunks in the response."
+        },
+        "omp-chat.showToolCalls": {
+          "type": "boolean",
+          "default": true,
+          "description": "Render tool call lines in the response."
+        },
+        "omp-chat.env": {
+          "type": "object",
+          "default": {},
+          "description": "Extra environment variables for the omp process."
+        }
+      }
+    }
+  }
+}
